@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imperio electrico | Subestaciones Eléctricas</title>
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --primario: #0a2e52;   /* Azul oscuro profesional */
+            --secundario: #ffb400; /* Dorado/Amarillo de advertencia/energía */
+            --gris-fondo: #f4f7f6;
+            --texto: #333;
+            --blanco: #ffffff;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            line-height: 1.6; 
+            color: var(--texto);
+            background-color: var(--gris-fondo);
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background: var(--primario);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav .logo { color: var(--blanco); font-weight: bold; font-size: 1.5rem; }
+        nav .links a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        nav .links a:hover { color: var(--secundario); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(10, 46, 82, 0.8), rgba(10, 46, 82, 0.8)), 
+                        url('https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1200') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 0 20px;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; max-width: 700px; }
+
+        /* --- SECCIONES --- */
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        h2 { 
+            text-align: center; 
+            color: var(--primario); 
+            position: relative; 
+            padding-bottom: 10px;
+        }
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--secundario);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* --- SERVICIOS (Cards) --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 8px;
+            border-bottom: 4px solid var(--primario);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--primario); margin-top: 0; }
+
+        /* --- ÁLBUM DE IMÁGENES --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            background: rgba(10, 46, 82, 0.8);
+            color: white;
+            width: 100%;
+            padding: 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 40px 5% 20px;
+            margin-top: 60px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: auto;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333;
+            margin-top: 30px;
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav { flex-direction: column; }
+            .links { margin-top: 15px; }
+            .links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">⚡ IMPERIO ELECTRICO2.0</div>
+    <div class="links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</nav>
+
+<section id="inicio" class="hero">
+    <h1>Potencia y Precisión Eléctrica</h1>
+    <p>Líderes en montaje, mantenimiento y modernización de subestaciones de alta tensión.</p>
+</section>
+
+<div class="container" id="servicios">
+    <h2>servisios</h2>
+    <div class="services-grid">
+        <div class="card">
+            <h3>preventivos</h3>
+            <p>consiste en inspecciones, limpieza, apriete de conexiones y pruebas técnicas programadas (resistencia de aislamiento, rigidez dieléctrica, termografía) para evitar fallos inesperados, mejorar la seguridad, reducir paradas no planificadas y alargar la vida útil de los equipos.</p>
+        </div>
+        <div class="card">
+            <h3>predictivos</h3>
+            <p>utiliza técnicas de monitoreo no invasivo para detectar fallas potenciales antes de que ocurran, aumentando la confiabilidad y vida útil del equipo. Incluye termografía, análisis de aceites, ultrasonido y descargas parciales, optimizando costos al intervenir solo cuando la condición lo requiere..</p>
+        </div>
+        <div class="card">
+            <h3>correctivo</h3>
+            <p>consiste en la reparación o sustitución de equipos averiados (transformadores, interruptores, seccionadores) tras una falla para restablecer el servicio eléctrico. Implica diagnóstico, cambio de componentes, pruebas de funcionamiento y sigue un protocolo estricto de seguridad con la subestación desenergizada .</p>
+
+        </div>
+    </div>
+</div>
+
+<div class="container" id="galeria">
+    <h2>Álbum de Proyectos</h2>
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=500" alt="Proyecto 1">
+            <div class="gallery-overlay">Montaje de Transformador 50MVA</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1558444479-c8a51bc9d46d?auto=format&fit=crop&w=500" alt="Proyecto 2">
+            <div class="gallery-overlay">Mantenimiento de Celdas MT</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=500" alt="Proyecto 3">
+            <div class="gallery-overlay">Pruebas de Continuidad</div>
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=500" alt="Proyecto 4">
+            <div class="gallery-overlay">Subestación Elevadora</div>
+        </div>
+    </div>
+</div>
+
+
+<footer id="contacto">
+    <div class="footer-content">
+        <div>
+            <h4>IMPERIO ELECTRICO 2.0 S.A.</h4>
+            <p>Soluciones integrales para el sector energético industrial.</p>
+        </div>
+        <div>
+            <h4>Contacto</h4>
+            <p>📍 santa tecla carretera panamericana</p>
+            <p>📞 +503 6997-6476</p>
+            <p>✉️ contacto@Imperioelectrico2.0sv.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Imperioelectrico2 Solutions - Ingeniería de media tencion Tensión.
+    </div>
+</footer>
+
+</body>
+</html>
